@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SR-01: Inbound Lead Enrichment &amp; Slack 1-Click HITL Approval</title>
+  <meta name="description" content="Production blueprint combining webhook idempotency, strict JSON LLM scoring, and HMAC-signed replay-proof Slack human-in-the-loop approval." />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"TechArticle","headline":"SR-01: Inbound Lead Enrichment and Slack 1-Click HITL Approval","url":"https://xiaomo945.github.io/llms-txt-geo-audit-cli/sr-01.html","publisher":{"@type":"Organization","name":"UseAITools.me","url":"https://useaitools.me/"}}
+  </script>
+</head>
+<body>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="./">B2B Automation Architecture Notes</a><nav class="nav"><a href="./">Index</a><a href="./sr-02.html">SR-02</a><a href="./sr-03.html">SR-03</a><a href="./sr-04.html">SR-04</a><a href="./sr-05.html">SR-05</a><a href="https://useaitools.me/advertise/">UseAITools.me</a></nav></div></header>
+  <main class="wrap">
+    <span class="badge">SR-01 | Lead Ops &amp; HITL</span>
+    <h1>Inbound Lead Enrichment, Strict JSON Scoring &amp; Slack 1-Click HITL Approval</h1>
+    <p>Most AI lead workflows fail buyer trust for one reason: letting raw LLM text send customer-facing emails unchecked. SR-01 inserts a cryptographically signed Slack human-in-the-loop gate between scoring and outbound execution.</p>
+    <div class="diagram">
+      <svg viewBox="0 0 820 110" width="100%" height="110" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="25" width="140" height="60" rx="6" fill="#0f172a"/><text x="78" y="52" fill="#fff" font-size="11" text-anchor="middle" font-weight="bold">1. Webhook</text><text x="78" y="68" fill="#cbd5e1" font-size="10" text-anchor="middle">SHA-256 Idem</text>
+        <line x1="148" y1="55" x2="178" y2="55" stroke="#2563eb" stroke-width="2"/>
+        <rect x="178" y="25" width="150" height="60" rx="6" fill="#1e293b"/><text x="253" y="52" fill="#fff" font-size="11" text-anchor="middle" font-weight="bold">2. LLM Qualifier</text><text x="253" y="68" fill="#cbd5e1" font-size="10" text-anchor="middle">Retry x3 + Backoff</text>
+        <line x1="328" y1="55" x2="358" y2="55" stroke="#2563eb" stroke-width="2"/>
+        <rect x="358" y="25" width="150" height="60" rx="6" fill="#2563eb"/><text x="433" y="52" fill="#fff" font-size="11" text-anchor="middle" font-weight="bold">3. Schema Gate</text><text x="433" y="68" fill="#dbeafe" font-size="10" text-anchor="middle">Fallback -&gt; Human</text>
+        <line x1="508" y1="55" x2="538" y2="55" stroke="#2563eb" stroke-width="2"/>
+        <rect x="538" y="25" width="150" height="60" rx="6" fill="#0d9488"/><text x="613" y="52" fill="#fff" font-size="11" text-anchor="middle" font-weight="bold">4. Slack HITL</text><text x="613" y="68" fill="#ccfbf1" font-size="10" text-anchor="middle">Signed 1-Time Token</text>
+        <line x1="688" y1="55" x2="718" y2="55" stroke="#2563eb" stroke-width="2"/>
+        <rect x="718" y="25" width="94" height="60" rx="6" fill="#f8fafc" stroke="#cbd5e1"/><text x="765" y="52" fill="#0f172a" font-size="11" text-anchor="middle" font-weight="bold">5. CRM</text><text x="765" y="68" fill="#475569" font-size="10" text-anchor="middle">Approved Only</text>
+      </svg>
+    </div>
+    <h2>Key Production Safeguards</h2>
+    <table>
+      <tr><th>Control</th><th>Implementation Detail</th></tr>
+      <tr><td>Idempotency</td><td>Deterministic SHA-256 hash on <code>event_id</code> or <code>email + 5-min bucket</code> prevents duplicate CRM writes.</td></tr>
+      <tr><td>Strict JSON Fallback</td><td>Unparseable LLM output routes safely to <code>slack_hitl</code> manual review rather than crashing downstream nodes.</td></tr>
+      <tr><td>Approval Security</td><td>Base64url payload signed with HMAC-SHA256, checked via <code>crypto.timingSafeEqual</code>, TTL expiration, and one-time nonce tracking.</td></tr>
+    </table>
+    <div class="callout">Compare B2B workflow automation tools and sponsor options on <a href="https://useaitools.me/">UseAITools.me</a> or review featured placements at <a href="https://useaitools.me/advertise/">useaitools.me/advertise/</a>.</div>
+    <div class="footer"><a href="./">&larr; Back to Whitepaper Index</a> | Pure Track A technical notes (RFC 2606 sanitized).</div>
+  </main>
+</body>
+</html>

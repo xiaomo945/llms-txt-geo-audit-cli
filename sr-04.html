@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SR-04: Decoupled Docker + Playwright Microservice With DNS SSRF Defense</title>
+  <meta name="description" content="Isolating headless Chromium outside n8n inside an 8 GB RAM budget with native CIDR BlockList, IPv4-mapped IPv6 blocking, and pinned DNS lookup." />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"TechArticle","headline":"SR-04: Decoupled Docker and Playwright Microservice With DNS SSRF Defense","url":"https://xiaomo945.github.io/llms-txt-geo-audit-cli/sr-04.html","publisher":{"@type":"Organization","name":"UseAITools.me","url":"https://useaitools.me/"}}
+  </script>
+</head>
+<body>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="./">B2B Automation Architecture Notes</a><nav class="nav"><a href="./">Index</a><a href="./sr-01.html">SR-01</a><a href="./sr-02.html">SR-02</a><a href="./sr-03.html">SR-03</a><a href="./sr-05.html">SR-05</a><a href="https://useaitools.me/advertise/">UseAITools.me</a></nav></div></header>
+  <main class="wrap">
+    <span class="badge">SR-04 | Infrastructure &amp; Security</span>
+    <h1>Memory-Capped Docker + Playwright Audit Microservice</h1>
+    <p>Never embed headless Chromium inside an orchestration container. SR-04 runs Playwright, axe-core, and Lighthouse in an isolated worker container capped at <code>2560m</code> RAM with <code>shm_size: "1gb"</code>, <code>init: true</code>, <code>--disable-dev-shm-usage</code>, and a hard concurrency semaphore of 2 contexts.</p>
+    <h2>Defense-in-Depth SSRF Guard</h2>
+    <table>
+      <tr><th>Vector</th><th>Defense</th></tr>
+      <tr><td>Private / Metadata IPs</td><td>Node <code>net.BlockList</code> blocks RFC 1918, loopback, CGNAT, and <code>169.254.169.254</code>.</td></tr>
+      <tr><td>IPv4-Mapped IPv6</td><td>Unwraps <code>::ffff:127.0.0.1</code> and <code>64:ff9b::/96</code> back to IPv4 before checking BlockList.</td></tr>
+      <tr><td>Obfuscated IP Literals</td><td>Blocks decimal (<code>2130706433</code>), hex (<code>0x7f000001</code>), octal, and short-form hostnames.</td></tr>
+      <tr><td>DNS Rebinding TOCTOU</td><td>Resolves all A/AAAA records upfront and returns a pinned lookup callback to sockets.</td></tr>
+    </table>
+    <div class="callout">Browse technical B2B developer tools and security audits on <a href="https://useaitools.me/">UseAITools.me</a> | <a href="https://useaitools.me/advertise/">Featured Listings</a>.</div>
+    <div class="footer"><a href="./">&larr; Back to Whitepaper Index</a> | Pure Track A technical notes.</div>
+  </main>
+</body>
+</html>

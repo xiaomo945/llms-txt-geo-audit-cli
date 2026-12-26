@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SR-03: EU / DE 2027 E-Rechnung EN 16931 Validation Architecture</title>
+  <meta name="description" content="Vendor-neutral UBL 2.1 architecture eliminating 1-cent VAT rounding drift on tax-inclusive orders and catching XRechnung 3.0 business rules." />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"TechArticle","headline":"SR-03: EU and DE 2027 E-Rechnung EN 16931 Validation Architecture","url":"https://xiaomo945.github.io/llms-txt-geo-audit-cli/sr-03.html","publisher":{"@type":"Organization","name":"UseAITools.me","url":"https://useaitools.me/"}}
+  </script>
+</head>
+<body>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="./">B2B Automation Architecture Notes</a><nav class="nav"><a href="./">Index</a><a href="./sr-01.html">SR-01</a><a href="./sr-02.html">SR-02</a><a href="./sr-04.html">SR-04</a><a href="./sr-05.html">SR-05</a><a href="https://useaitools.me/advertise/">UseAITools.me</a></nav></div></header>
+  <main class="wrap">
+    <span class="badge">SR-03 | Compliance Automation</span>
+    <h1>EN 16931 / XRechnung 3.0 Validation &amp; Anti-1-Cent-Drift Architecture</h1>
+    <p>Ahead of Germany's January 1, 2027 section 14 UStG B2B e-invoicing milestone (&gt;800,000 EUR annual revenue), commerce webhooks frequently fail business-rule validation for two predictable reasons: naive floating-point VAT splitting on tax-inclusive orders, and treating HTTP 422 validation errors as unhandled crashes.</p>
+    <h2>Exact Integer-Cent Hamilton Allocation</h2>
+    <pre>groupNetCents = Math.round((groupGrossCents * 100) / (100 + ratePct));
+groupTaxCents = groupGrossCents - groupNetCents;
+// Distribute groupNetCents across lines by largest remainder
+// Guarantees: sum(lines.net) === TaxExclusiveAmount
+//             TaxExclusiveAmount + TaxTotal === PayableAmount (0-cent drift)</pre>
+    <p>For low-profile PDF attachments, explicitly detect and flag <code>ZUGFeRD Minimum</code> and <code>Basic-WL</code> identifiers before ingestion, as neither profile carries full structured EN 16931 B2B invoice data.</p>
+    <div class="callout">Find B2B compliance and ERP workflow comparisons on <a href="https://useaitools.me/">UseAITools.me</a> | <a href="https://useaitools.me/advertise/">Advertise</a>.</div>
+    <div class="footer"><a href="./">&larr; Back to Whitepaper Index</a> | Vendor-neutral EN 16931 standard reference.</div>
+  </main>
+</body>
+</html>

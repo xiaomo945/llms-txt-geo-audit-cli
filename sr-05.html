@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SR-05: Deterministic Weekly Executive KPI &amp; Anomaly Digest Bot</title>
+  <meta name="description" content="Replacing error-prone LLM spreadsheet summaries with deterministic week-over-week percentage math and Slack anomaly alerts." />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"TechArticle","headline":"SR-05: Deterministic Weekly Executive KPI and Anomaly Digest Bot","url":"https://xiaomo945.github.io/llms-txt-geo-audit-cli/sr-05.html","publisher":{"@type":"Organization","name":"UseAITools.me","url":"https://useaitools.me/"}}
+  </script>
+</head>
+<body>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="./">B2B Automation Architecture Notes</a><nav class="nav"><a href="./">Index</a><a href="./sr-01.html">SR-01</a><a href="./sr-02.html">SR-02</a><a href="./sr-03.html">SR-03</a><a href="./sr-04.html">SR-04</a><a href="https://useaitools.me/advertise/">UseAITools.me</a></nav></div></header>
+  <main class="wrap">
+    <span class="badge">SR-05 | Agency Reporting</span>
+    <h1>Automated Executive KPI &amp; Client Weekly Digest Bot</h1>
+    <p>Agencies managing 10+ client accounts lose hours copying metrics into weekly status messages. SR-05 runs on a Monday 08:00 UTC schedule, fetches metrics via authenticated HTTP with 3x retry backoff, computes exact week-over-week deltas in pure JavaScript (zero LLM arithmetic drift), and flags drops or spikes automatically in Slack.</p>
+    <pre>const deltaPct = prev === 0 ? null : Math.round(((curr - prev) / Math.abs(prev)) * 1000) / 10;
+if (higherIsBetter &amp;&amp; deltaPct &lt;= -20) anomalies.push(`${label} ${deltaPct}%`);
+if (!higherIsBetter &amp;&amp; deltaPct &gt;= 40) anomalies.push(`${label} +${deltaPct}%`);</pre>
+    <div class="callout">Explore analytics, BI, and reporting tools for B2B teams on <a href="https://useaitools.me/">UseAITools.me</a> | <a href="https://useaitools.me/advertise/">Sponsor Placements</a>.</div>
+    <div class="footer"><a href="./">&larr; Back to Whitepaper Index</a> | Pure Track A technical notes.</div>
+  </main>
+</body>
+</html>

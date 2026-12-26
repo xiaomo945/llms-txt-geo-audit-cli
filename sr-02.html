@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SR-02: Zero-Bounce B2B GTM Hygiene &amp; Suppression Gate</title>
+  <meta name="description" content="Automated pre-send hygiene gate blocking role mailboxes, dual-domain duplicates, HTTP-200 shutdown modals, and missing MX records." />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"TechArticle","headline":"SR-02: Zero-Bounce B2B GTM Hygiene and Suppression Gate","url":"https://xiaomo945.github.io/llms-txt-geo-audit-cli/sr-02.html","publisher":{"@type":"Organization","name":"UseAITools.me","url":"https://useaitools.me/"}}
+  </script>
+</head>
+<body>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="./">B2B Automation Architecture Notes</a><nav class="nav"><a href="./">Index</a><a href="./sr-01.html">SR-01</a><a href="./sr-03.html">SR-03</a><a href="./sr-04.html">SR-04</a><a href="./sr-05.html">SR-05</a><a href="https://useaitools.me/advertise/">UseAITools.me</a></nav></div></header>
+  <main class="wrap">
+    <span class="badge">SR-02 | Outbound Data Ops</span>
+    <h1>Zero-Bounce B2B GTM Outbound &amp; Suppression Engine</h1>
+    <p>Valid DNS MX records do not guarantee a live company or deliverable founder inbox. SR-02 layers four deterministic pre-send gates before leads ever enter a cold outreach sequencer.</p>
+    <div class="diagram">
+      <svg viewBox="0 0 820 110" width="100%" height="110" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="25" width="150" height="60" rx="6" fill="#0f172a"/><text x="83" y="52" fill="#fff" font-size="11" text-anchor="middle" font-weight="bold">1. Role Blocker</text><text x="83" y="68" fill="#cbd5e1" font-size="10" text-anchor="middle">sales/info/support</text>
+        <line x1="158" y1="55" x2="188" y2="55" stroke="#2563eb" stroke-width="2"/>
+        <rect x="188" y="25" width="160" height="60" rx="6" fill="#1e293b"/><text x="268" y="52" fill="#fff" font-size="11" text-anchor="middle" font-weight="bold">2. Dual-Domain Dedup</text><text x="268" y="68" fill="#cbd5e1" font-size="10" text-anchor="middle">Website + Email Dom</text>
+        <line x1="348" y1="55" x2="378" y2="55" stroke="#2563eb" stroke-width="2"/>
+        <rect x="378" y="25" width="170" height="60" rx="6" fill="#2563eb"/><text x="463" y="52" fill="#fff" font-size="11" text-anchor="middle" font-weight="bold">3. Zombie Detector</text><text x="463" y="68" fill="#dbeafe" font-size="10" text-anchor="middle">ClosureModal / Sunset</text>
+        <line x1="548" y1="55" x2="578" y2="55" stroke="#2563eb" stroke-width="2"/>
+        <rect x="578" y="25" width="120" height="60" rx="6" fill="#0d9488"/><text x="638" y="52" fill="#fff" font-size="11" text-anchor="middle" font-weight="bold">4. DNS MX</text><text x="638" y="68" fill="#ccfbf1" font-size="10" text-anchor="middle">Reject Null MX</text>
+        <line x1="698" y1="55" x2="722" y2="55" stroke="#2563eb" stroke-width="2"/>
+        <rect x="722" y="25" width="90" height="60" rx="6" fill="#f8fafc" stroke="#cbd5e1"/><text x="767" y="59" fill="#0f172a" font-size="11" text-anchor="middle" font-weight="bold">Push Clean</text>
+      </svg>
+    </div>
+    <p>Every rejected candidate produces explicit suppression reasons (<code>forbidden_role_prefix</code>, <code>duplicate_site_domain</code>, <code>zombie_shutdown_site</code>, <code>no_valid_mx_record</code>) routed to Slack logging.</p>
+    <div class="callout">Explore verified B2B outbound platforms and sponsor research listings on <a href="https://useaitools.me/">UseAITools.me</a> | <a href="https://useaitools.me/advertise/">Sponsor Options</a>.</div>
+    <div class="footer"><a href="./">&larr; Back to Whitepaper Index</a> | Pure Track A technical notes.</div>
+  </main>
+</body>
+</html>

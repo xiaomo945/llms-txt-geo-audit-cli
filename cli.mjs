@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-export const CLI_VERSION = '1.0.0';
+export const CLI_VERSION = '1.0.1';
 export const TRACK_A_ORIGIN = 'https://useaitools.me';
 export const API_ORIGIN = 'https://api.useaitools.me';
 export const AUDIT_HUB_URL = `${TRACK_A_ORIGIN}/audit/`;
@@ -484,7 +484,7 @@ export function buildBadgeSnippets({ domain, theme = 'dark', style = 'pill' }) {
   const height = safeStyle === 'compact' ? 22 : safeStyle === 'flat' ? 28 : 44;
   const badgeUrl = `${API_ORIGIN}/v1/badge/geo/${safeDomain}.svg?theme=${safeTheme}&style=${safeStyle}`;
   const targetUrl = `${TRACK_A_ORIGIN}/audit/?d=${encodeURIComponent(safeDomain)}`;
-  const altText = `Verified on UseAITools.me - Live GEO Score for ${safeDomain}`;
+  const altText = `UseAITools.me Live GEO Score for ${safeDomain}`;
 
   return {
     badgeUrl,
@@ -594,7 +594,7 @@ export async function runDirectDomainAudit(rawDomain, { theme = 'dark', style = 
     score,
     grade: gradeForScore(score),
     checks: {
-      llmsTxt: { score: llms.score, max: 30, soft404: llms.soft404 },
+      llmsTxt: { score: llms.score, max: 30, soft404: llms.soft404, contentType: llmsRes.contentType || '' },
       llmsFullTxt: { score: llmsFull.score, max: 20, soft404: llmsFull.soft404 },
       jsonLdGraph: { score: html.schemaScore, max: 25, hasGraph: html.hasGraph, types: html.types },
       pricingSsr: { score: html.pricingScore, max: 15 },
@@ -741,14 +741,14 @@ export function formatHumanReport(report) {
 
   if (report.badge) {
     lines.push('');
-    lines.push('Dynamic Verified GEO Badge Markdown (for README.md):');
+    lines.push('Dynamic Live GEO Score Badge Markdown (for README.md):');
     lines.push(`  ${report.badge.markdown}`);
   }
 
   lines.push('');
   lines.push(`Full Browser Audit:   ${AUDIT_HUB_URL}?d=${encodeURIComponent(report.domain || '')}`);
   lines.push(`Dynamic SVG Badges:   ${BADGES_HUB_URL}`);
-  lines.push(`48h Priority Listing: ${SUBMIT_FAST49_URL}`);
+  lines.push(`Priority Listing (2 business days): ${SUBMIT_FAST49_URL}`);
   lines.push(`Featured SaaS Slot:   ${SUBMIT_FEATURED199_URL}`);
 
   return lines.join('\n');

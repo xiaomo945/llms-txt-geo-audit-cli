@@ -1,6 +1,6 @@
 # What is llms-txt-geo-audit-cli?
 
-Zero-dependency Node.js CLI to audit any SaaS domain or local web project for **AI Search & GEO readiness** across 5 scoring pillars (100 points total), catch `llms.txt` HTML Soft-404 traps (`Content-Type: text/html`), inspect unified `@graph` JSON-LD schema, verify SSR pricing, check `robots.txt` AI crawler rules (`GPTBot`, `OAI-SearchBot`, `PerplexityBot`, `ClaudeBot`), and generate a live **UseAITools.me Verified GEO Badge** for your `README.md` or footer.
+Zero-dependency Node.js CLI to audit any SaaS domain or local web project for **AI Search & GEO readiness** across 5 scoring pillars (100 points total), catch `llms.txt` HTML Soft-404 traps (`Content-Type: text/html`), inspect unified `@graph` JSON-LD schema, verify SSR pricing, check `robots.txt` AI crawler rules (`GPTBot`, `OAI-SearchBot`, `PerplexityBot`, `ClaudeBot`), and generate a live **UseAITools.me Live GEO Score Badge** for your `README.md` or footer.
 
 ```bash
 npx --yes llms-txt-geo-audit-cli stripe.com
@@ -45,12 +45,12 @@ node cli.mjs yoursaas.com --json
 | SSR Pricing | 15 pts | Machine-readable pricing (`$`/`EUR`/`Free tier`), billing cadence, Schema.org `Offer` |
 | `robots.txt` AI Bots | 10 pts | Explicit `Allow: /` rules for `GPTBot`, `OAI-SearchBot`, `PerplexityBot`, `ClaudeBot` |
 
-## Dynamic Verified GEO Badge
+## Dynamic Live GEO Score Badge
 
 Embed a live-updating SVG score badge in your SaaS `README.md` or marketing site:
 
 ```markdown
-[![Verified on UseAITools.me - Live GEO Score](https://api.useaitools.me/v1/badge/geo/useaitools.me.svg?theme=dark&style=pill)](https://useaitools.me/audit/?d=useaitools.me)
+[![UseAITools.me Live GEO Score](https://api.useaitools.me/v1/badge/geo/useaitools.me.svg?theme=dark&style=pill)](https://useaitools.me/audit/?d=useaitools.me)
 ```
 
 Browse themes (`dark`, `light`) and styles (`pill`, `flat`, `compact`) at [useaitools.me/badges/](https://useaitools.me/badges/).
@@ -58,8 +58,8 @@ Browse themes (`dark`, `light`) and styles (`pill`, `flat`, `compact`) at [useai
 ## Web Audit & Priority SaaS Directory Submission
 
 - **Interactive Browser Audit**: [useaitools.me/audit/](https://useaitools.me/audit/)
-- **48-Hour Priority Listing ($49)**: [Submit your AI/SaaS product for Fast-Track Review](https://useaitools.me/submit/?tier=fast49&utm_source=github&utm_medium=cli&utm_campaign=llms_geo_cli)
-- **Featured Monthly Placement ($199/mo)**: [Featured GEO-Verified SaaS Slot](https://useaitools.me/submit/?tier=featured199&utm_source=github&utm_medium=cli&utm_campaign=llms_geo_cli)
+- **Priority Listing (2 business days, $49)**: [Submit your AI/SaaS product for Fast-Track Review](https://useaitools.me/submit/?tier=fast49&utm_source=github&utm_medium=cli&utm_campaign=llms_geo_cli)
+- **Featured Monthly Placement ($199/mo)**: [Featured GEO SaaS Slot](https://useaitools.me/submit/?tier=featured199&utm_source=github&utm_medium=cli&utm_campaign=llms_geo_cli)
 
 ## License
 

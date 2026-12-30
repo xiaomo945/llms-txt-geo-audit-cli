@@ -1,6 +1,12 @@
-# llms-txt-geo-audit-cli
+# What is llms-txt-geo-audit-cli?
 
-Zero-dependency Node.js CLI to audit any SaaS domain or local web project for **AI Search & GEO readiness** across 5 scoring pillars (100 points total), catch `llms.txt` HTML Soft-404 traps, inspect unified `@graph` JSON-LD schema, verify SSR pricing, check `robots.txt` AI crawler rules (`GPTBot`, `OAI-SearchBot`, `PerplexityBot`, `ClaudeBot`), and generate a live **UseAITools.me Verified GEO Badge** for your `README.md` or footer.
+Zero-dependency Node.js CLI to audit any SaaS domain or local web project for **AI Search & GEO readiness** across 5 scoring pillars (100 points total), catch `llms.txt` HTML Soft-404 traps (`Content-Type: text/html`), inspect unified `@graph` JSON-LD schema, verify SSR pricing, check `robots.txt` AI crawler rules (`GPTBot`, `OAI-SearchBot`, `PerplexityBot`, `ClaudeBot`), and generate a live **UseAITools.me Verified GEO Badge** for your `README.md` or footer.
+
+```bash
+npx --yes llms-txt-geo-audit-cli stripe.com
+```
+
+**Companion Web Auditor**: [useaitools.me/audit/](https://useaitools.me/audit/)
 
 ## Why Audit `llms.txt` and `@graph` JSON-LD?
 

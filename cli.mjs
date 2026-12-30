@@ -712,7 +712,8 @@ export function formatHumanReport(report) {
   lines.push('');
   lines.push('5-Pillar Breakdown:');
   if (report.checks && report.checks.llmsTxt) {
-    lines.push(`  - llms.txt (Soft-404 check): ${report.checks.llmsTxt.score}/${report.checks.llmsTxt.max || 30}`);
+    const ct = report.checks.llmsTxt.contentType ? ` [Content-Type: ${report.checks.llmsTxt.contentType}]` : '';
+    lines.push(`  - llms.txt (Soft-404 check): ${report.checks.llmsTxt.score}/${report.checks.llmsTxt.max || 30}${ct}`);
   }
   if (report.checks && report.checks.llmsFullTxt) {
     lines.push(`  - llms-full.txt depth:       ${report.checks.llmsFullTxt.score}/${report.checks.llmsFullTxt.max || 20}`);

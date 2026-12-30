@@ -1,6 +1,6 @@
 {
   "name": "llms-txt-geo-audit-cli",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Zero-dependency CLI to audit SaaS domains for llms.txt (Soft-404), @graph JSON-LD schema, SSR pricing, AI bots in robots.txt, and generate a dynamic useaitools.me GEO badge.",
   "type": "module",
   "bin": {
@@ -9,6 +9,11 @@
   "exports": {
     ".": "./cli.mjs"
   },
+  "files": [
+    "cli.mjs",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "test": "node --test tests/*.test.mjs"
   },
